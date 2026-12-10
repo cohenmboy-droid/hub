@@ -161,7 +161,7 @@ h1{font:700 34px/1.15 Outfit,sans-serif;color:var(--ink);margin:8px 0 6px;letter
     </nav>
     <div class="foot">
       <div class="row" id="who"><svg class="i"><use href="#shield"/></svg><span>Team only<small>Mike Leonard's staff</small></span></div>
-      <button type="button" id="signOut" hidden title="Sign out"><svg class="i"><use href="#out"/></svg><span class="t">Sign out</span></button>
+      <button type="button" id="signOut" title="Sign out"><svg class="i"><use href="#out"/></svg><span class="t">Sign out</span></button>
     </div>
   </aside>
 
@@ -247,8 +247,12 @@ MLAuth.ready.then(u => {
   const s = document.createElement('span'); s.textContent = u.name;
   const sm = document.createElement('small'); sm.textContent = u.email; s.appendChild(sm);
   who.append(img, s);
-  const b = document.getElementById('signOut'); b.hidden = false; b.onclick = () => MLAuth.signOut();
 });
+// Sign out is always shown. Before Google sign-in is switched on (no Client ID yet), it explains that instead.
+document.getElementById('signOut').onclick = () => {
+  if (MLAuth.enabled) MLAuth.signOut();
+  else alert("Google sign-in isn't switched on yet.\n\nOnce the Google Client ID is added, this button signs you out and the sign-in screen appears.");
+};
 </script>
 </body>
 </html>
