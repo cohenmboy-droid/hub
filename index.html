@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0f1b2d">
 <title>Team Hub | Mike Leonard's Plumbing</title>
 <link rel="icon" href="logo.png">
+<script src="auth.js"></script>
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,6 +23,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .logo img{height:38px;display:block}
 .call{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
 .call:hover{background:rgba(255,255,255,.08)}
+.who{display:inline-flex;align-items:center;gap:9px;padding:5px 6px 5px 5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-weight:600;font-size:14px}
+.who[hidden]{display:none}
+.who img{width:30px;height:30px;border-radius:50%;background:#2a4a75}
+.who img:not([src]),.who img[src=""]{display:none}
+.who button{border:0;border-radius:999px;padding:6px 12px;background:#fff;color:var(--navy);font:600 13px Inter,sans-serif;cursor:pointer}
+.who button:hover{background:#e8f1fd}
 .hello{margin-top:44px}
 .hello small{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
 .hello h1{margin:6px 0 6px;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.1}
@@ -77,7 +84,10 @@ footer{text-align:center;color:#8a94a6;font-size:13px;padding:22px 20px 28px}
   <div class="wrap">
     <div class="bar">
       <span class="logo"><img src="logo.png" alt="Mike Leonard's Plumbing &amp; Drain Cleaning"></span>
-      <a class="call" href="tel:+17175334499"><svg class="i" style="width:18px;height:18px"><use href="#phone"/></svg>(717) 533-4499</a>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <a class="call" href="tel:+17175334499"><svg class="i" style="width:18px;height:18px"><use href="#phone"/></svg>(717) 533-4499</a>
+        <span class="who" id="who" hidden><img id="whoPic" alt="" referrerpolicy="no-referrer"><span id="whoName"></span><button type="button" id="signOut">Sign out</button></span>
+      </div>
     </div>
     <div class="hello">
       <small id="date"></small>
@@ -126,7 +136,16 @@ footer{text-align:center;color:#8a94a6;font-size:13px;padding:22px 20px 28px}
 <script>
 const d = new Date(), h = d.getHours();
 document.getElementById('date').textContent = d.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'});
-document.getElementById('greet').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', team';
+const hi = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+document.getElementById('greet').textContent = hi + ', team';
+MLAuth.ready.then(u => {
+  if (!u) return;
+  document.getElementById('greet').textContent = hi + ', ' + u.first;
+  document.getElementById('whoName').textContent = u.name;
+  if (u.picture) document.getElementById('whoPic').src = u.picture;
+  document.getElementById('who').hidden = false;
+  document.getElementById('signOut').onclick = () => MLAuth.signOut();
+});
 </script>
 </body>
 </html>
