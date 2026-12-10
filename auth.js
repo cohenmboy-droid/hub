@@ -2,15 +2,15 @@
    One sign-in covers both sites (they share cohenmboy-droid.github.io).
 
    To turn it on: paste your Google OAuth Client ID into CLIENT_ID below.
-   Who can get in:
-     - any Google account ending in @mikeleonardsplumbing.com
-     - the extra accounts in ALLOWED (stored as SHA-256 hashes so addresses aren't published)
+   Who can get in: only the accounts in ALLOWED (stored as SHA-256 hashes so addresses aren't published).
+     - christie@mikeleonardsplumbing.com
+   To let a whole company domain in, add it to DOMAINS, e.g. ['mikeleonardsplumbing.com'].
 */
 (function () {
   'use strict';
   var CLIENT_ID = '';
-  var DOMAINS = ['mikeleonardsplumbing.com'];
-  var ALLOWED = ['1b991fe2f3667da139ddfc9c4de12f6558dbf41784b015bfb7578529066c3a7d'];
+  var DOMAINS = [];
+  var ALLOWED = ['5a8a2d8b7e5726145d1db7259c4b9c40255e782c91d56855166e583f83204450'];
   var KEY = 'mlauth.v1', HOURS = 12;
   var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : '';
 
